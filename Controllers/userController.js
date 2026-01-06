@@ -80,7 +80,7 @@ export const loginUser = async (req, res) => {
   try {
     const { email, username, password, googleId } = req.body;
 
-    // GOOGLE LOGIN
+    
     if (googleId) {
       const user = await userModel.findOne({ email });
 
@@ -97,7 +97,7 @@ export const loginUser = async (req, res) => {
       return res.status(200).json({ token, user });
     }
 
-    // NORMAL LOGIN
+ 
     const user = await userModel.findOne({
       $or: [{ email }, { username }],
     });
@@ -127,6 +127,40 @@ export const loginUser = async (req, res) => {
   }
 };
 
+export const googleLogin = async (req, res) => {
+  try {
+    const { email, username, googleId } = req.body;
+
+    if (!email || !googleId) {
+      return res.status(400).json({ message: "Google data missing" });
+    }
+
+    let user = await userModel.findOne({ email });
+
+    if (!user) {
+      user = await userModel.create({
+        username: username || email.split("@")[0],
+        email,
+        googleId,
+      });
+    }
+
+    if (!user.googleId) {
+      user.googleId = googleId;
+      await user.save();
+    }
+
+    const token = jwt.sign(
+      { id: user._id },
+      process.env.JWT_SECRET,
+      { expiresIn: "7d" }
+    );
+
+    res.status(200).json({ token, user });
+  } catch (error) {
+    res.status(500).json({ message: "Google login failed" });
+  }
+};
 
 
 
