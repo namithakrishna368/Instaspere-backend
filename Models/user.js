@@ -2,54 +2,25 @@ import mongoose from "mongoose";
 
 const userSchema = new mongoose.Schema(
   {
-    username: {
-      type: String,
-      required: true,
-      unique: true,
-      trim: true,
-    },
+    username: { type: String, required: true, unique: true },
+    email: { type: String, required: true, unique: true },
+    password: { type: String, required: true, select: false }, // Use select: false for security
 
-    email: {
-      type: String,
-      required: true,
-      unique: true,
-      lowercase: true,
-    },
+    name: { type: String, default: "" },
+    bio: { type: String, default: "" },
+    avatar: { type: String, default: "" },
+    isPrivate: { type: Boolean, default: false },
 
-    password: {
-      type: String,
-      default: null,
-    },
+    followers: [{ type: mongoose.Schema.Types.ObjectId, ref: "User" }],
+    following: [{ type: mongoose.Schema.Types.ObjectId, ref: "User" }],
 
-    googleId: {
-      type: String,
-      default: null,
-    },
+    followersCount: { type: Number, default: 0 },
+    followingCount: { type: Number, default: 0 },
 
-    profilePic: {
-      type: String,
-      default: "",
-    },
-
-    bio: {
-      type: String,
-      default: "",
-    },
-
-    isPrivate: {
-      type: Boolean,
-      default: false,
-    },
-
-    followers: [{ type: mongoose.Schema.Types.ObjectId, ref: "user" }],
-    following: [{ type: mongoose.Schema.Types.ObjectId, ref: "user" }],
-
-    postsCount: {
-      type: Number,
-      default: 0,
-    },
+    followRequests: [{ type: mongoose.Schema.Types.ObjectId, ref: "User" }],
+    savedPosts: [{ type: mongoose.Schema.Types.ObjectId, ref: "Post" }],
   },
   { timestamps: true }
 );
 
-export const userModel = mongoose.model("user", userSchema);
+export default mongoose.model("User", userSchema);

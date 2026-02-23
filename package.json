@@ -4,7 +4,8 @@
   "main": "Server.js",
   "type": "module",
   "scripts": {
-    "start": "nodemon Server"
+    "start": "nodemon Server",
+    "dev": "nodemon Server"
   },
   "keywords": [],
   "author": "",
@@ -23,6 +24,11 @@
     "mongodb": "^7.0.0",
     "mongoose": "^9.1.1",
     "multer": "^2.0.2",
-    "nodemon": "^3.1.11"
+    "nodemon": "^3.1.11",
+    "passport": "^0.7.0",
+    "passport-custom": "^1.1.1",
+    "passport-google-id-token": "^0.4.7",
+    "passport-google-token": "^0.1.2",
+    "socket.io": "^4.8.3"
   }
 }
