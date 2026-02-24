@@ -20,7 +20,7 @@ const generateToken = (id) => {
 ========================= */
 export const registerUser = async (req, res) => {
     try {
-        const { username, email, password } = req.body;
+        const { username, email, password, name } = req.body;
 
         if (!username || !email || !password) {
             return res.status(400).json({
@@ -28,13 +28,21 @@ export const registerUser = async (req, res) => {
             });
         }
 
+        const emailLower = email.toLowerCase();
+        if (!emailLower.endsWith("@gmail.com")) {
+            return res.status(400).json({
+                message: "Only @gmail.com emails are allowed for registration",
+            });
+        }
+
         const existingUser = await User.findOne({
-            $or: [{ email: email.toLowerCase() }, { username }],
+            $or: [{ email: emailLower }, { username }],
         });
 
         if (existingUser) {
+            const field = existingUser.email === emailLower ? "Email" : "Username";
             return res.status(400).json({
-                message: "User already exists",
+                message: `${field} already exists`,
             });
         }
 
@@ -42,7 +50,8 @@ export const registerUser = async (req, res) => {
 
         const user = await User.create({
             username,
-            email: email.toLowerCase(),
+            name: name || "",
+            email: emailLower,
             password: hashedPassword,
         });
 

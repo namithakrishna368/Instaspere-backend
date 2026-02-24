@@ -1,6 +1,6 @@
 import { OAuth2Client } from "google-auth-library";
 import jwt from "jsonwebtoken";
-import { userModel } from "../Models/user.js";
+import { userModel } from "../Models/User.js"
 
 
 const client = new OAuth2Client(process.env.GOOGLE_CLIENT_ID);
